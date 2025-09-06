@@ -1,198 +1,311 @@
-# 🎯 Tours App - Proyecto Completo
+# 🏝️ Tours Management System
 
-Una aplicación full-stack para gestión de tours turísticos desarrollada con las mejores prácticas modernas.
+Sistema completo de gestión de tours con **autenticación JWT**, **autorización basada en roles** y **CRUD completo** desarrollado con NestJS y React.
 
-## 📋 Resumen del Proyecto
+## 🚀 Demo en Vivo
 
-### ✅ Backend (NestJS)
-- **Framework**: NestJS con TypeScript
-- **Base de Datos**: PostgreSQL con TypeORM
-- **Autenticación**: JWT + bcrypt
-- **Autorización**: CASL (Permisos granulares)
-- **Validaciones**: class-validator
-- **Arquitectura**: Modular con inyección de dependencias
+- **Repository**: [GitHub](https://github.com/Wichoo7w7/Construyendo-una-App-con-un-Asistente-de-IA)
+- **Frontend**: `http://localhost:3000`
+- **Backend API**: `http://localhost:3001/api`
 
-### ✅ Frontend (React)
-- **Framework**: React 18 + TypeScript
-- **Build Tool**: Vite
-- **Estilos**: Tailwind CSS
-- **Estado**: Zustand con persistencia
-- **HTTP**: Axios con interceptores
-- **UI**: Componentes responsivos
+## 📋 Características Principales
 
-## 🏗️ Arquitectura Implementada
+### ✨ Sistema de Roles Implementado
+- **🔴 Admin**: Acceso completo (CRUD tours + gestión usuarios)
+- **🔵 Editor**: Crear y editar tours (sin eliminar)
+- **🟢 User**: Solo lectura (visualizar tours)
 
-### Backend Structure
+### 🔐 Usuarios de Prueba
 ```
-backend/
-├── src/
-│   ├── auth/           # Autenticación y autorización
-│   ├── users/          # Gestión de usuarios
-│   ├── tours/          # CRUD de tours
-│   ├── entities/       # Entidades TypeORM
-│   └── database/       # Seeder de datos
-└── .env               # Variables de entorno
+👨‍💼 Admin:  admin@tours.com  / admin123
+👨‍💻 Editor: editor@tours.com / editor123  
+👤 User:   user@tours.com   / user123
 ```
 
-### Frontend Structure
+### 🛠️ Funcionalidades
+- ✅ **CRUD Completo** de tours con permisos por rol
+- ✅ **Autenticación JWT** segura
+- ✅ **Autorización granular** con CASL
+- ✅ **Búsqueda avanzada** con filtros
+- ✅ **UI moderna** y responsiva
+- ✅ **Base de datos PostgreSQL** con Docker
+- ✅ **Seeder automático** con datos de prueba
+
+## 🏗️ Arquitectura del Sistema
+
 ```
-frontend/
-├── src/
-│   ├── components/     # Componentes React
-│   ├── pages/          # Páginas principales
-│   ├── stores/         # Estado global (Zustand)
-│   ├── services/       # Servicios HTTP (Axios)
-│   └── types/          # Tipos TypeScript
-└── package.json       # Dependencias
+📁 Proyecto/
+├── 🔧 backend/          # API REST NestJS
+│   ├── src/
+│   │   ├── auth/        # Autenticación JWT + CASL
+│   │   ├── tours/       # CRUD Tours
+│   │   ├── users/       # Gestión usuarios
+│   │   └── entities/    # Modelos de datos
+│   └── database.sqlite  # BD desarrollo
+├── 🎨 frontend/         # React + TypeScript
+│   ├── src/
+│   │   ├── components/  # Componentes reutilizables
+│   │   ├── pages/       # Páginas principales
+│   │   ├── services/    # API calls
+│   │   └── stores/      # Estado global (Zustand)
+├── 🐳 docker-compose.yml # PostgreSQL containerizado
+└── 📚 init-scripts/    # Scripts de inicialización BD
 ```
 
-## 🚀 Guía de Inicio Rápido
+## 🛠️ Tecnologías Utilizadas
 
-### 1. Configurar Base de Datos
-```sql
--- Crear base de datos PostgreSQL
-CREATE DATABASE tours_api;
+### Backend
+- **NestJS** - Framework Node.js empresarial
+- **TypeORM** - ORM para TypeScript/JavaScript
+- **PostgreSQL** - Base de datos relacional
+- **JWT** - Autenticación segura
+- **CASL** - Autorización granular
+- **bcrypt** - Hash de contraseñas
+
+### Frontend
+- **React 18** - Biblioteca de UI
+- **TypeScript** - Tipado estático
+- **Vite** - Build tool moderno
+- **Tailwind CSS** - Framework de estilos
+- **Zustand** - Gestión de estado ligera
+- **Lucide React** - Iconos modernos
+
+### DevOps
+- **Docker** - Containerización
+- **PostgreSQL** - Base de datos en contenedor
+- **Git** - Control de versiones
+
+## 🚀 Instalación y Configuración
+
+### Prerrequisitos
+- Node.js 18+
+- Docker Desktop
+- Git
+
+### 1️⃣ Clonar el Repositorio
+```bash
+git clone https://github.com/Wichoo7w7/Construyendo-una-App-con-un-Asistente-de-IA.git
+cd Construyendo-una-App-con-un-Asistente-de-IA
 ```
 
-### 2. Ejecutar Backend
+### 2️⃣ Configurar Base de Datos (Docker)
+```bash
+# Iniciar PostgreSQL en Docker
+docker-compose up -d
+
+# Verificar que esté funcionando
+docker ps
+```
+
+### 3️⃣ Configurar Backend
 ```bash
 cd backend
-npm install                    # (Ya instalado)
-npm run start:dev             # Puerto 3001
+
+# Instalar dependencias
+npm install
+
+# Configurar variables de entorno
+cp .env.example .env
+
+# Ejecutar migraciones y seeder
+npm run start:dev
 ```
 
-### 3. Ejecutar Frontend
+### 4️⃣ Configurar Frontend
 ```bash
-cd frontend
-npm install                    # (Ya instalado)
-npm run dev                   # Puerto 3000
+cd ../frontend
+
+# Instalar dependencias
+npm install
+
+# Iniciar servidor de desarrollo
+npm run dev
 ```
 
-### 4. Acceder a la Aplicación
+### 5️⃣ Acceder a la Aplicación
 - **Frontend**: http://localhost:3000
 - **Backend API**: http://localhost:3001/api
-- **Login**: admin@tours.com / admin123
+- **Base de datos**: PostgreSQL en puerto 5432
 
-## 📊 Funcionalidades Implementadas
+## 🔧 Variables de Entorno
 
-### 🔐 Sistema de Autenticación
-- [x] Login con JWT
-- [x] Roles: admin, editor, usuario
-- [x] Permisos granulares con CASL
-- [x] Persistencia de sesión
-- [x] Usuario admin por defecto
+### Backend (.env)
+```env
+# Base de datos
+DATABASE_HOST=localhost
+DATABASE_PORT=5432
+DATABASE_USER=tours_app
+DATABASE_PASSWORD=tours_secure_2025
+DATABASE_NAME=tours_api
 
-### 🗄️ Gestión de Datos
-- [x] CRUD completo de Tours
-- [x] Validaciones en backend y frontend
-- [x] Manejo de errores
-- [x] Estados de carga
+# JWT
+JWT_SECRET=your-super-secure-jwt-secret-key
+JWT_EXPIRES_IN=24h
 
-### 🎨 Interfaz de Usuario
-- [x] Dashboard con estadísticas
-- [x] Lista de tours con cards
-- [x] Modal para crear/editar
-- [x] Sidebar con navegación
-- [x] Design responsivo
+# Aplicación
+PORT=3001
+NODE_ENV=development
+```
 
-### 🛡️ Seguridad
-- [x] Hash de contraseñas (bcrypt)
-- [x] Tokens JWT seguros
-- [x] Validación de permisos
-- [x] Sanitización de datos
-- [x] Interceptores HTTP
+## 📱 Uso del Sistema
 
-## 📡 API Endpoints
+### 🔐 Autenticación
+1. Accede a http://localhost:3000
+2. Usa cualquiera de los usuarios de prueba:
+   - **Admin**: `admin@tours.com` / `admin123`
+   - **Editor**: `editor@tours.com` / `editor123`
+   - **User**: `user@tours.com` / `user123`
+
+### 🏝️ Gestión de Tours
+
+#### Como Admin:
+- ✅ Crear nuevos tours
+- ✅ Editar tours existentes
+- ✅ Eliminar tours
+- ✅ Ver todos los tours
+- ✅ Gestionar usuarios
+
+#### Como Editor:
+- ✅ Crear nuevos tours
+- ✅ Editar tours existentes
+- ✅ Ver todos los tours
+- ❌ No puede eliminar tours
+- ❌ No puede gestionar usuarios
+
+#### Como User:
+- ✅ Ver todos los tours
+- ❌ No puede crear/editar/eliminar
+- ❌ No puede gestionar usuarios
+
+## 🔍 API Endpoints
 
 ### Autenticación
-- `POST /api/auth/login` - Iniciar sesión
-- `POST /api/auth/register` - Registrar usuario
+```
+POST /api/auth/login      # Iniciar sesión
+POST /api/auth/register   # Registrar usuario
+```
 
 ### Tours
-- `GET /api/tours` - Listar tours
-- `POST /api/tours` - Crear tour (admin/editor)
-- `GET /api/tours/:id` - Obtener tour
-- `PATCH /api/tours/:id` - Actualizar tour (admin/editor)
-- `DELETE /api/tours/:id` - Eliminar tour (admin/editor)
+```
+GET    /api/tours         # Listar tours (Todos)
+GET    /api/tours/:id     # Ver tour específico (Todos)
+POST   /api/tours         # Crear tour (Admin/Editor)
+PATCH  /api/tours/:id     # Actualizar tour (Admin/Editor)
+DELETE /api/tours/:id     # Eliminar tour (Solo Admin)
+```
 
-## 🔧 Tecnologías y Herramientas
+### Usuarios
+```
+GET    /api/users         # Listar usuarios (Solo Admin)
+GET    /api/users/:id     # Ver usuario específico (Solo Admin)
+POST   /api/users         # Crear usuario (Solo Admin)
+PATCH  /api/users/:id     # Actualizar usuario (Solo Admin)
+DELETE /api/users/:id     # Eliminar usuario (Solo Admin)
+```
 
-### Backend Stack
-- NestJS (Framework)
-- TypeORM (ORM)
-- PostgreSQL (Base de datos)
-- JWT (Autenticación)
-- CASL (Autorización)
-- bcrypt (Hash passwords)
-- class-validator (Validaciones)
+## 🧪 Testing
 
-### Frontend Stack
-- React 18 (UI Library)
-- TypeScript (Tipado)
-- Vite (Build tool)
-- Tailwind CSS (Estilos)
-- Zustand (Estado global)
-- Axios (HTTP client)
-- Lucide React (Iconos)
+### Backend
+```bash
+cd backend
 
-## 🎯 Características Destacadas
+# Tests unitarios
+npm run test
 
-### 1. **Arquitectura Escalable**
-- Separación clara de responsabilidades
-- Inyección de dependencias
-- Patrones de diseño implementados
+# Tests e2e
+npm run test:e2e
 
-### 2. **Seguridad Robusta**
-- Autenticación JWT
-- Autorización basada en roles
-- Validaciones exhaustivas
+# Coverage
+npm run test:cov
+```
 
-### 3. **UX Optimizada**
-- Estados de carga
-- Manejo de errores
-- Feedback visual
-- Diseño responsivo
+### Frontend
+```bash
+cd frontend
 
-### 4. **Código Limpio**
-- TypeScript en todo el stack
-- Componentes reutilizables
-- Documentación completa
+# Tests con Jest
+npm run test
 
-## 📝 Próximos Pasos Sugeridos
+# Tests con coverage
+npm run test:coverage
+```
 
-### Funcionalidades Adicionales
-1. **Gestión de Clientes** - CRUD completo
-2. **Sistema de Reservas** - Booking de tours
-3. **Reportes Avanzados** - Analytics y métricas
-4. **Notificaciones** - Sistema de alertas
-5. **Upload de Imágenes** - Para tours
-6. **Sistema de Pagos** - Integración con pasarelas
+## 📦 Estructura de la Base de Datos
 
-### Mejoras Técnicas
-1. **Tests** - Unit tests y E2E
-2. **CI/CD** - Pipeline automatizado
-3. **Docker** - Containerización
-4. **Documentación API** - Swagger/OpenAPI
-5. **Cache** - Redis para performance
-6. **Monitoring** - Logs y métricas
+### Entidades Principales
 
-## ✨ Puntos Fuertes del Proyecto
+#### Users
+```sql
+- id (PK)
+- nombre
+- email (unique)
+- password (hashed)
+- created_at
+- updated_at
+```
 
-- ✅ **Full-stack moderno** con las mejores tecnologías
-- ✅ **Tipado completo** con TypeScript
-- ✅ **Seguridad implementada** desde el inicio
-- ✅ **Arquitectura escalable** y mantenible
-- ✅ **UX profesional** con Tailwind CSS
-- ✅ **Estado global** bien estructurado
-- ✅ **API RESTful** siguiendo estándares
-- ✅ **Validaciones robustas** en ambos lados
+#### Roles
+```sql
+- id (PK)
+- name (admin/editor/user)
+- created_at
+- updated_at
+```
 
-¡El proyecto está listo para desarrollo y producción! 🎉
+#### Tours
+```sql
+- id (PK)
+- nombre
+- destino
+- descripcion
+- precio
+- fecha_inicio
+- created_at
+- updated_at
+```
 
-## 🔗 Enlaces Útiles
+#### User_Roles (Relación Many-to-Many)
+```sql
+- user_id (FK)
+- role_id (FK)
+```
 
-- **Frontend**: http://localhost:3000
-- **Backend**: http://localhost:3001/api
-- **Documentación Backend**: `backend/PROJECT_README.md`
-- **Documentación Frontend**: `frontend/README.md`
-- **Ejemplos API**: `backend/API_EXAMPLES.md`
+## 🔒 Seguridad Implementada
+
+- ✅ **Autenticación JWT** con expiración
+- ✅ **Hash de contraseñas** con bcrypt
+- ✅ **Autorización granular** con CASL
+- ✅ **Validación de datos** en todos los endpoints
+- ✅ **Guards de protección** en rutas sensibles
+- ✅ **Cors configurado** correctamente
+- ✅ **Variables de entorno** para datos sensibles
+
+## 🤝 Contribución
+
+1. Fork el proyecto
+2. Crea una rama para tu feature (`git checkout -b feature/nueva-funcionalidad`)
+3. Commit tus cambios (`git commit -am 'Agregar nueva funcionalidad'`)
+4. Push a la rama (`git push origin feature/nueva-funcionalidad`)
+5. Abre un Pull Request
+
+## 📄 Licencia
+
+Este proyecto está bajo la Licencia MIT. Ver el archivo [LICENSE](LICENSE) para más detalles.
+
+## 👨‍💻 Autor
+
+**Desarrollado con ❤️ por [Wichoo7w7](https://github.com/Wichoo7w7)**
+
+---
+
+## 📞 Soporte
+
+Si tienes problemas o preguntas:
+
+1. Revisa la [documentación completa](./FUNCIONALIDADES_COMPLETADAS.md)
+2. Abre un [issue](https://github.com/Wichoo7w7/Construyendo-una-App-con-un-Asistente-de-IA/issues)
+3. Contacta al desarrollador
+
+---
+
+⭐ **¡Dale una estrella al proyecto si te fue útil!** ⭐
