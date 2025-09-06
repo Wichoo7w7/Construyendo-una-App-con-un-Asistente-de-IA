@@ -1,0 +1,17 @@
+services:
+  postgres:
+    image: postgres:15
+    container_name: tours_postgres
+    restart: always
+    environment:
+      POSTGRES_DB: tours_api
+      POSTGRES_USER: tours_admin
+      POSTGRES_PASSWORD: tours_secure_2025
+    ports:
+      - "5432:5432"
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+      - ./init-scripts:/docker-entrypoint-initdb.d
+
+volumes:
+  postgres_data:
